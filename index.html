@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 3: Control Flow & Loops | GFG BGIEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Syntax Highlighting */
+        .code-container {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .line-number {
+            color: #94a3b8;
+            user-select: none;
+            text-align: right;
+            padding-right: 1rem;
+            border-right: 1px solid #e2e8f0;
+            margin-right: 1rem;
+        }
+        .code-syntax-keyword { color: #7c3aed; font-weight: 600; }
+        .code-syntax-func { color: #2563eb; }
+        .code-syntax-string { color: #16a34a; }
+        .code-syntax-num { color: #ea580c; }
+        .code-syntax-comment { color: #64748b; font-style: italic; }
+        
+        .gfg-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
+        }
+        .gfg-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Logic Flow Visuals */
+        .flow-node {
+            transition: all 0.3s ease;
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+        .flow-node.active {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        /* Animation for loop visualizer */
+        .highlight-box {
+            transition: all 0.3s ease;
+        }
+        .highlight-box.active {
+            border-color: #16a34a;
+            background-color: #dcfce7;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(22, 163, 74, 0.3);
+        }
+
+        .explanation-box {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-slate-100 p-1 rounded border border-slate-200">
+                        <span class="font-bold text-green-700 text-xl tracking-tighter">GfG</span>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-800 text-lg leading-tight">Student Chapter BGIEM</h1>
+                        <p class="text-xs text-green-600 font-mono font-semibold">AIML Club</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded border border-green-200">Python Series</span>
+                    <span class="text-slate-500 text-sm font-mono">Week 03</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-slate-50 py-16 border-b border-slate-200">
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#1e293b 1px, transparent 1px); background-size: 24px 24px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 mb-6 shadow-sm">
+                    <i data-lucide="file-code" class="w-4 h-4 text-green-600"></i>
+                    <span class="text-sm font-mono text-slate-600">module_03_control_flow.py</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">
+                    Control Flow & <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600">Loops</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                    Learn how to direct the flow of your program. Master decision-making with <code class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800 text-sm font-mono">if/else</code> and automate repetitive tasks using <code class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800 text-sm font-mono">for</code> and <code class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800 text-sm font-mono">while</code> loops.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#conditionals" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg transition-all shadow-lg shadow-green-600/20 flex items-center gap-2">
+                        <i data-lucide="play"></i> Start Learning
+                    </a>
+                    <a href="#quiz" class="bg-white hover:bg-slate-50 text-slate-700 font-semibold py-3 px-8 rounded-lg border border-slate-300 shadow-sm transition-colors">
+                        Take Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-32">
+
+        <!-- SECTION 1: Conditionals -->
+        <section id="conditionals" class="scroll-mt-24">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span class="bg-green-100 p-2.5 rounded-xl"><i data-lucide="git-branch" class="text-green-600"></i></span>
+                        Conditionals (If/Else)
+                    </h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Programs need to make decisions. We use conditional statements to execute different blocks of code based on whether a specific condition evaluates to <strong class="text-green-700">True</strong> or <strong class="text-red-600">False</strong>.
+                    </p>
+                    
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="activity" class="w-4 h-4"></i> Visual Logic Flow
+                        </h3>
+                        <!-- Flowchart Visualization -->
+                        <div class="space-y-2">
+                            <div id="flow-if" class="flow-node border border-slate-300 rounded p-3 bg-white flex justify-between items-center">
+                                <span class="text-sm font-mono font-bold text-purple-700">if score >= 90</span>
+                                <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-500">Check 1st</span>
+                            </div>
+                            <div id="flow-elif" class="flow-node border border-slate-300 rounded p-3 bg-white flex justify-between items-center">
+                                <span class="text-sm font-mono font-bold text-purple-700">elif score >= 75</span>
+                                <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-500">Check 2nd</span>
+                            </div>
+                            <div id="flow-else" class="flow-node border border-slate-300 rounded p-3 bg-white flex justify-between items-center">
+                                <span class="text-sm font-mono font-bold text-purple-700">else</span>
+                                <span class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-500">Fallback</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Space 1 -->
+                <div class="gfg-card rounded-xl overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="code-2" class="w-4 h-4 text-slate-500"></i>
+                            <span class="text-xs font-mono text-slate-600 font-semibold">grading_system.py</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                        </div>
+                    </div>
+
+                    <div class="code-container p-4 font-mono text-sm overflow-x-auto">
+                        <div class="flex">
+                            <div class="line-number">1</div>
+                            <div class="w-full"><span class="code-syntax-keyword">score</span> = <span class="code-syntax-func">int</span>(<span class="code-syntax-func">input</span>(<span class="code-syntax-string">"Enter Score: "</span>))</div>
+                        </div>
+                        <div class="flex">
+                            <div class="line-number">2</div>
+                            <div class="w-full">&nbsp;</div>
+                        </div>
+                        <div class="flex" id="code-line-if">
+                            <div class="line-number">3</div>
+                            <div class="w-full"><span class="code-syntax-keyword">if</span> score >= <span class="code-syntax-num">90</span>:</div>
+                        </div>
+                        <div class="flex">
+                            <div class="line-number">4</div>
+                            <div class="w-full pl-4"><span class="code-syntax-func">print</span>(<span class="code-syntax-string">"Grade: A"</span>)</div>
+                        </div>
+                        <div class="flex" id="code-line-elif">
+                            <div class="line-number">5</div>
+                            <div class="w-full"><span class="code-syntax-keyword">elif</span> score >= <span class="code-syntax-num">75</span>:</div>
+                        </div>
+                        <div class="flex">
+                            <div class="line-number">6</div>
+                            <div class="w-full pl-4"><span class="code-syntax-func">print</span>(<span class="code-syntax-string">"Grade: B"</span>)</div>
+                        </div>
+                        <div class="flex" id="code-line-else">
+                            <div class="line-number">7</div>
+                            <div class="w-full"><span class="code-syntax-keyword">else</span>:</div>
+                        </div>
+                        <div class="flex">
+                            <div class="line-number">8</div>
+                            <div class="w-full pl-4"><span class="code-syntax-func">print</span>(<span class="code-syntax-string">"Grade: C"</span>)</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 border-t border-slate-200">
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Terminal / Input</label>
+                        <div class="flex gap-4 items-center mb-4">
+                            <input type="number" id="gradeInput" placeholder="Enter logic score (0-100)" class="bg-slate-50 border border-slate-300 text-slate-800 rounded px-4 py-2 w-full focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all font-mono text-sm">
+                            <button onclick="runGradeLogic()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-bold text-sm transition-colors shadow-sm">
+                                Execute
+                            </button>
+                        </div>
+                        
+                        <div id="gradeOutput" class="h-12 flex items-center px-4 bg-slate-900 rounded-lg font-mono text-green-400 text-sm shadow-inner">
+                            <span class="mr-2 text-slate-500">$</span> Waiting for input...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: For Loops -->
+        <section id="for-loops" class="scroll-mt-24">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Code Space 2: Visualizer -->
+                <div class="gfg-card rounded-xl overflow-hidden shadow-xl lg:order-1 order-2">
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="list" class="w-4 h-4 text-slate-500"></i>
+                            <span class="text-xs font-mono text-slate-600 font-semibold">iterator.py</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-container p-4 font-mono text-sm">
+                         <div class="flex">
+                            <div class="line-number">1</div>
+                            <div class="w-full">topics = [<span class="code-syntax-string">"Python"</span>, <span class="code-syntax-string">"Maths"</span>, <span class="code-syntax-string">"Data"</span>, <span class="code-syntax-string">"Neural Nets"</span>]</div>
+                        </div>
+                        <div class="flex">
+                            <div class="line-number">2</div>
+                            <div class="w-full">&nbsp;</div>
+                        </div>
+                         <div class="flex">
+                            <div class="line-number">3</div>
+                            <div class="w-full"><span class="code-syntax-keyword">for</span> item <span class="code-syntax-keyword">in</span> topics:</div>
+                        </div>
+                         <div class="flex">
+                            <div class="line-number">4</div>
+                            <div class="w-full pl-4"><span class="code-syntax-func">print</span>(<span class="code-syntax-string">f"Learning: <span class="text-slate-800">{item}</span>"</span>)</div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-white border-t border-slate-200">
+                        <!-- Visualizer Grid -->
+                        <div class="grid grid-cols-4 gap-2 mb-6" id="loopContainer">
+                            <div id="item-0" class="highlight-box border border-slate-200 bg-slate-50 rounded-lg p-3 text-center text-xs font-bold text-slate-600">Python</div>
+                            <div id="item-1" class="highlight-box border border-slate-200 bg-slate-50 rounded-lg p-3 text-center text-xs font-bold text-slate-600">Maths</div>
+                            <div id="item-2" class="highlight-box border border-slate-200 bg-slate-50 rounded-lg p-3 text-center text-xs font-bold text-slate-600">Data</div>
+                            <div id="item-3" class="highlight-box border border-slate-200 bg-slate-50 rounded-lg p-3 text-center text-xs font-bold text-slate-600">Neural Nets</div>
+                        </div>
+
+                        <!-- Console Output Simulation -->
+                        <div id="loopConsole" class="bg-slate-900 rounded p-3 font-mono text-xs text-green-400 h-24 overflow-y-auto mb-4 border border-slate-700 shadow-inner">
+                            <span class="text-slate-500"># Output will appear here...</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <button id="loopBtn" onclick="runLoopVisualizer()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-bold text-sm transition-colors shadow-sm flex items-center gap-2">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i> Run Loop
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 lg:order-2 order-1">
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span class="bg-blue-100 p-2.5 rounded-xl"><i data-lucide="repeat" class="text-blue-600"></i></span>
+                        For Loops (Iteration)
+                    </h2>
+                    <p class="text-slate-600 text-lg">
+                        Used to iterate over a sequence (list, tuple, string, etc.). It automatically moves to the next item until the sequence ends.
+                    </p>
+                    
+                    <div class="bg-blue-50 border border-blue-100 p-5 rounded-xl">
+                         <h3 class="font-bold text-blue-900 mb-2 text-sm uppercase tracking-wide">Essential Function: range()</h3>
+                         <p class="text-sm text-blue-800 mb-3">Used to generate a sequence of numbers.</p>
+                         <ul class="space-y-2 text-sm font-mono text-slate-700">
+                             <li class="bg-white/50 p-1.5 rounded"><span class="text-purple-700">range</span>(5) <span class="text-slate-400">-></span> 0, 1, 2, 3, 4</li>
+                             <li class="bg-white/50 p-1.5 rounded"><span class="text-purple-700">range</span>(2, 6) <span class="text-slate-400">-></span> 2, 3, 4, 5</li>
+                         </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: While Loops -->
+        <section id="while-loops" class="scroll-mt-24">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold text-slate-900 flex items-center gap-3">
+                        <span class="bg-purple-100 p-2.5 rounded-xl"><i data-lucide="loader-2" class="text-purple-600"></i></span>
+                        While Loops
+                    </h2>
+                    <p class="text-slate-600 text-lg">
+                        Executes a block of code as long as a specified condition remains <strong class="text-green-700">True</strong>.
+                    </p>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                        <h3 class="font-bold text-slate-800 mb-4">Loop Control Statements</h3>
+                        <div class="space-y-4">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="octagon" class="text-red-600 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-mono font-bold text-slate-900 text-sm">break</h4>
+                                    <p class="text-sm text-slate-500">Immediately terminates the loop.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="skip-forward" class="text-yellow-600 w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-mono font-bold text-slate-900 text-sm">continue</h4>
+                                    <p class="text-sm text-slate-500">Skips the rest of the current iteration and jumps to the next one.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Space 3: While Visualizer -->
+                <div class="gfg-card rounded-xl overflow-hidden shadow-xl">
+                    <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="battery-charging" class="w-4 h-4 text-slate-500"></i>
+                            <span class="text-xs font-mono text-slate-600 font-semibold">battery_charger.py</span>
+                        </div>
+                    </div>
+                    
+                    <div class="code-container p-4 font-mono text-sm">
+                         <div class="flex">
+                            <div class="line-number">1</div>
+                            <div class="w-full">battery = <span class="code-syntax-num">0</span></div>
+                        </div>
+                        <div class="flex">
+                            <div class="line-number">2</div>
+                            <div class="w-full"><span class="code-syntax-keyword">while</span> battery < <span class="code-syntax-num">100</span>:</div>
+                        </div>
+                        <div class="flex">
+                            <div class="line-number">3</div>
+                            <div class="w-full pl-4">battery += <span class="code-syntax-num">20</span></div>
+                        </div>
+                         <div class="flex">
+                            <div class="line-number">4</div>
+                            <div class="w-full pl-4"><span class="code-syntax-func">print</span>(<span class="code-syntax-string">f"Charged: <span class="text-slate-800">{battery}</span>%"</span>)</div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-white border-t border-slate-200">
+                         <div class="w-full h-12 bg-slate-100 rounded-lg border border-slate-300 relative overflow-hidden mb-4 shadow-inner">
+                            <div id="batteryFill" class="h-full bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 w-0 transition-all duration-300 flex items-center justify-end pr-2">
+                            </div>
+                             <div class="absolute inset-0 flex items-center justify-center font-bold text-slate-700 drop-shadow-sm z-10">
+                                <span id="batteryText">0%</span>
+                            </div>
+                         </div>
+
+                         <button onclick="runWhileLoop()" id="chargeBtn" class="w-full bg-purple-600 hover:bg-purple-700 text-white px-4 py-3 rounded-lg font-bold transition-colors shadow-sm">
+                            Execute Loop
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="py-16 bg-slate-50 border-y border-slate-200">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Knowledge Check</span>
+                    <h2 class="text-3xl font-bold mt-4 text-slate-900">Quiz Time</h2>
+                    <p class="text-slate-500 mt-2">Test your knowledge with 10 questions and instant feedback explanations.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Question 1 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">1. Which statement is used to stop a loop immediately?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, true, 'q1')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">break</button>
+                            <button onclick="checkAnswer(this, false, 'q1')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">continue</button>
+                            <button onclick="checkAnswer(this, false, 'q1')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">stop</button>
+                        </div>
+                        <div id="explanation-q1" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">2. What does <code class="bg-slate-100 px-1 py-0.5 rounded text-purple-700 text-sm">range(3)</code> generate?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false, 'q2')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">1, 2, 3</button>
+                            <button onclick="checkAnswer(this, true, 'q2')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">0, 1, 2</button>
+                            <button onclick="checkAnswer(this, false, 'q2')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">1, 2</button>
+                        </div>
+                        <div id="explanation-q2" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">3. What happens if a while loop condition never becomes False?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false, 'q3')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">It stops automatically</button>
+                            <button onclick="checkAnswer(this, true, 'q3')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">Infinite Loop</button>
+                            <button onclick="checkAnswer(this, false, 'q3')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">It throws an error</button>
+                        </div>
+                        <div id="explanation-q3" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">4. Which keyword checks a secondary condition if the first 'if' fails?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false, 'q4')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">else</button>
+                            <button onclick="checkAnswer(this, false, 'q4')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">then</button>
+                            <button onclick="checkAnswer(this, true, 'q4')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">elif</button>
+                        </div>
+                        <div id="explanation-q4" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">5. How many times will <code class="bg-slate-100 px-1 py-0.5 rounded text-purple-700 text-sm">range(2, 5)</code> loop?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, true, 'q5')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">3 times</button>
+                            <button onclick="checkAnswer(this, false, 'q5')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">4 times</button>
+                            <button onclick="checkAnswer(this, false, 'q5')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">2 times</button>
+                        </div>
+                        <div id="explanation-q5" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                     <!-- Question 6 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">6. Which operator means "Not Equal"?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false, 'q6')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">==</button>
+                            <button onclick="checkAnswer(this, false, 'q6')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">&lt;&gt;</button>
+                            <button onclick="checkAnswer(this, true, 'q6')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">!=</button>
+                        </div>
+                        <div id="explanation-q6" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">7. Can you put a loop inside another loop?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, true, 'q7')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">Yes (Nested Loop)</button>
+                            <button onclick="checkAnswer(this, false, 'q7')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">No</button>
+                            <button onclick="checkAnswer(this, false, 'q7')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">Only 'if' statements</button>
+                        </div>
+                        <div id="explanation-q7" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                     <!-- Question 8 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">8. What allows you to iterate over a list?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false, 'q8')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">if loop</button>
+                            <button onclick="checkAnswer(this, true, 'q8')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">for loop</button>
+                            <button onclick="checkAnswer(this, false, 'q8')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">define loop</button>
+                        </div>
+                        <div id="explanation-q8" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                    <!-- Question 9 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">9. Which statement skips the current iteration and moves to the next?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, false, 'q9')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">pass</button>
+                            <button onclick="checkAnswer(this, false, 'q9')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">break</button>
+                            <button onclick="checkAnswer(this, true, 'q9')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">continue</button>
+                        </div>
+                        <div id="explanation-q9" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+
+                    <!-- Question 10 -->
+                    <div class="gfg-card p-6 rounded-xl relative">
+                        <p class="font-bold text-lg mb-6 text-slate-800">10. True or False: Indentation is mandatory in Python loops.</p>
+                        <div class="space-y-2">
+                            <button onclick="checkAnswer(this, true, 'q10')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">True</button>
+                            <button onclick="checkAnswer(this, false, 'q10')" class="quiz-btn w-full text-left p-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition font-mono text-sm">False</button>
+                        </div>
+                        <div id="explanation-q10" class="explanation-box mt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-blue-800"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <div class="bg-slate-100 p-1 rounded">
+                    <span class="font-bold text-green-700 text-lg tracking-tighter">GfG</span>
+                </div>
+                <span class="font-bold text-slate-700">BGIEM Chapter</span>
+            </div>
+            <p class="text-slate-500 text-sm">
+                AIML Club • Python Series • Week 3
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // --- 1. Grading System Logic with FLOWCHART VISUALIZER ---
+        function runGradeLogic() {
+            const input = document.getElementById('gradeInput').value;
+            const output = document.getElementById('gradeOutput');
+            
+            // Reset Flow Nodes
+            ['flow-if', 'flow-elif', 'flow-else'].forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+
+            if (input === "") {
+                output.innerHTML = '<span class="mr-2 text-red-500">$</span> <span class="text-red-400">Error: Input required</span>';
+                return;
+            }
+
+            const score = parseInt(input);
+            let result = "";
+            let colorClass = "text-green-400";
+            let activeNodeId = "";
+
+            if (score >= 90) {
+                result = "Grade: A (Excellent)";
+                activeNodeId = "flow-if";
+            } else if (score >= 75) {
+                result = "Grade: B (Good)";
+                colorClass = "text-yellow-400";
+                activeNodeId = "flow-elif";
+            } else if (score >= 50) { 
+                result = "Grade: C (Pass)";
+                colorClass = "text-orange-400";
+                activeNodeId = "flow-else";
+            } else {
+                result = "Grade: F (Fail)";
+                colorClass = "text-red-400";
+                activeNodeId = "flow-else";
+            }
+
+            // Activate Flowchart Node
+            if(activeNodeId) document.getElementById(activeNodeId).classList.add('active');
+
+            output.innerHTML = `<span class="mr-2 text-green-500">$</span> <span class="${colorClass}">${result}</span>`;
+        }
+
+        // --- 2. For Loop Visualizer with CONSOLE ---
+        let loopRunning = false;
+
+        async function runLoopVisualizer() {
+            if (loopRunning) return;
+            loopRunning = true;
+            
+            const btn = document.getElementById('loopBtn');
+            const consoleDiv = document.getElementById('loopConsole');
+            const items = [0, 1, 2, 3];
+            
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.innerHTML = '<i data-lucide="loader" class="animate-spin w-4 h-4"></i> Running...';
+            lucide.createIcons();
+            
+            // Reset
+            consoleDiv.innerHTML = ""; 
+            items.forEach(i => {
+                const el = document.getElementById(`item-${i}`);
+                el.classList.remove('active');
+                el.classList.add('bg-slate-50');
+                el.classList.remove('bg-green-100');
+            });
+
+            for (let i = 0; i < items.length; i++) {
+                const el = document.getElementById(`item-${i}`);
+                const itemName = el.innerText;
+                
+                // Highlight
+                el.classList.add('active');
+                
+                // Console Log Effect
+                const logLine = document.createElement('div');
+                logLine.innerHTML = `<span class="text-slate-500">>></span> Learning: <span class="text-white">${itemName}</span>`;
+                consoleDiv.appendChild(logLine);
+                consoleDiv.scrollTop = consoleDiv.scrollHeight; // Auto scroll
+
+                // Wait
+                await new Promise(r => setTimeout(r, 800));
+                
+                // Trail effect
+                el.classList.remove('active');
+                el.classList.remove('bg-slate-50');
+                el.classList.add('bg-green-100');
+                el.classList.add('border-green-200');
+            }
+
+            const finishLine = document.createElement('div');
+            finishLine.className = "text-slate-400 mt-2 italic";
+            finishLine.innerText = "# Loop sequence complete.";
+            consoleDiv.appendChild(finishLine);
+
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            btn.innerHTML = '<i data-lucide="rotate-ccw" class="w-4 h-4"></i> Re-Run';
+            lucide.createIcons();
+            loopRunning = false;
+        }
+
+        // --- 3. While Loop Charging Visualizer ---
+        let charging = false;
+        async function runWhileLoop() {
+            if (charging) return;
+            charging = true;
+
+            const btn = document.getElementById('chargeBtn');
+            const bar = document.getElementById('batteryFill');
+            const text = document.getElementById('batteryText');
+            let battery = 0;
+
+            btn.disabled = true;
+            btn.classList.add('bg-slate-400', 'hover:bg-slate-400');
+            btn.innerHTML = "Processing...";
+            
+            bar.style.width = '0%';
+            text.innerText = '0%';
+
+            while (battery < 100) {
+                battery += 20;
+                bar.style.width = battery + '%';
+                text.innerText = battery + '%';
+                
+                await new Promise(r => setTimeout(r, 600));
+            }
+
+            text.innerText = "Charged!";
+            text.classList.add('text-white'); 
+            btn.innerText = "Re-run Loop";
+            btn.disabled = false;
+            btn.classList.remove('bg-slate-400', 'hover:bg-slate-400');
+            charging = false;
+            
+            setTimeout(() => { text.classList.remove('text-white'); }, 2000);
+        }
+
+        // --- 4. Quiz Logic with EXPLANATIONS ---
+        const explanations = {
+            'q1': {
+                correct: "<strong>Correct!</strong> <code>break</code> terminates the loop entirely.",
+                incorrect: "<strong>Incorrect.</strong> 'continue' skips one step; 'break' exits fully."
+            },
+            'q2': {
+                correct: "<strong>Correct!</strong> <code>range(3)</code> generates 0, 1, 2. (Starts at 0, exclusive of 3).",
+                incorrect: "<strong>Incorrect.</strong> Remember: Start is 0 by default, Stop is exclusive."
+            },
+            'q3': {
+                correct: "<strong>Correct!</strong> If the condition is always True, it creates an Infinite Loop.",
+                incorrect: "<strong>Incorrect.</strong> It won't stop automatically; it runs forever until forced."
+            },
+            'q4': {
+                correct: "<strong>Correct!</strong> <code>elif</code> stands for 'else if' and checks secondary conditions.",
+                incorrect: "<strong>Incorrect.</strong> 'else' is the final fallback; 'elif' adds checks."
+            },
+            'q5': {
+                correct: "<strong>Correct!</strong> <code>range(2, 5)</code> yields 2, 3, 4 (Total 3 numbers).",
+                incorrect: "<strong>Incorrect.</strong> It counts 2, 3, 4. It stops before 5."
+            },
+            'q6': {
+                correct: "<strong>Correct!</strong> <code>!=</code> is the standard operator for inequality.",
+                incorrect: "<strong>Incorrect.</strong> Python uses <code>!=</code> for 'not equal'."
+            },
+            'q7': {
+                correct: "<strong>Correct!</strong> Yes, placing a loop inside another is called a Nested Loop.",
+                incorrect: "<strong>Incorrect.</strong> Nesting loops is very common (e.g., for matrices)."
+            },
+            'q8': {
+                correct: "<strong>Correct!</strong> <code>for</code> loops are designed to iterate over sequences.",
+                incorrect: "<strong>Incorrect.</strong> <code>if</code> checks conditions once; <code>for</code> iterates."
+            },
+            'q9': {
+                correct: "<strong>Correct!</strong> <code>continue</code> jumps to the next iteration immediately.",
+                incorrect: "<strong>Incorrect.</strong> <code>break</code> stops the loop; <code>continue</code> just skips a step."
+            },
+            'q10': {
+                correct: "<strong>Correct!</strong> Python relies on indentation to define code blocks.",
+                incorrect: "<strong>Incorrect.</strong> Without indentation, Python raises an IndentationError."
+            }
+        };
+
+        function checkAnswer(btn, isCorrect, questionId) {
+            // Disable siblings
+            const parent = btn.parentElement;
+            const siblings = parent.getElementsByTagName('button');
+            const explanationBox = document.getElementById(`explanation-${questionId}`);
+            
+            for(let sb of siblings) {
+                sb.disabled = true;
+                if(sb === btn) {
+                    if(isCorrect) {
+                        sb.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-700');
+                        sb.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                        sb.innerHTML += ' <i data-lucide="check" class="inline w-4 h-4 ml-2"></i>';
+                        
+                        // Show Explanation
+                        explanationBox.innerHTML = explanations[questionId].correct;
+                        explanationBox.classList.remove('bg-red-50', 'border-red-100', 'text-red-800');
+                        explanationBox.classList.add('bg-green-50', 'border-green-100', 'text-green-800');
+                    } else {
+                        sb.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-700');
+                        sb.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                        sb.innerHTML += ' <i data-lucide="x" class="inline w-4 h-4 ml-2"></i>';
+
+                        // Show Explanation
+                        explanationBox.innerHTML = explanations[questionId].incorrect;
+                        explanationBox.classList.remove('bg-green-50', 'border-green-100', 'text-green-800');
+                        explanationBox.classList.add('bg-red-50', 'border-red-100', 'text-red-800');
+                    }
+                }
+            }
+            explanationBox.style.display = 'block';
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
